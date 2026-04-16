@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colombia Explorer 🇨🇴</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-content">
+        <div class="header-title">
+          <span class="flag">🇨🇴</span>
+          <div>
+            <h1>Colombia Explorer</h1>
+            <p>Registra tus destinos por región natural</p>
+          </div>
+        </div>
+        <div class="header-stats">
+          <div class="stat-badge">
+            <span id="total-count">0</span> destinos
+          </div>
+          <div class="stat-badge pending">
+            <span id="pending-count">0</span> pendientes
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FORMULARIO -->
+    <section class="form-section">
+      <div class="form-row">
+        <input
+          type="text"
+          id="destination-input"
+          placeholder="¿A dónde quieres ir? Ej: Ciudad Perdida, Caño Cristales..."
+          maxlength="60"
+        />
+        <select id="region-select">
+          <option value="">Selecciona región</option>
+          <option value="andina">🏔️ Andina</option>
+          <option value="caribe">🌊 Caribe</option>
+          <option value="amazonia">🌿 Amazonía</option>
+          <option value="pacifico">🐋 Pacífico</option>
+          <option value="orinoquia">🌾 Orinoquía</option>
+          <option value="insular">🏝️ Insular</option>
+        </select>
+        <button id="add-btn">+ Añadir</button>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filters-section">
+      <div class="filter-group">
+        <span class="filter-label">Estado:</span>
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="pending">Pendientes</button>
+        <button class="filter-btn" data-filter="visited">Visitados</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Región:</span>
+        <button class="filter-btn active-region" data-region="all">Todas</button>
+        <button class="filter-btn" data-region="andina">🏔️ Andina</button>
+        <button class="filter-btn" data-region="caribe">🌊 Caribe</button>
+        <button class="filter-btn" data-region="amazonia">🌿 Amazonía</button>
+        <button class="filter-btn" data-region="pacifico">🐋 Pacífico</button>
+        <button class="filter-btn" data-region="orinoquia">🌾 Orinoquía</button>
+        <button class="filter-btn" data-region="insular">🏝️ Insular</button>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section class="list-section">
+      <ul id="destinations-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <span>🗺️</span>
+        <p>No hay destinos aún. ¡Añade tu primer lugar!</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <button id="clear-visited">Limpiar visitados</button>
+      <span id="footer-text">Colombia tiene 6 regiones naturales · 1.141 municipios</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
